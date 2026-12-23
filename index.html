@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1110">
+  <meta name="description" content="Discover useful Android apps on CLAUMINE.">
+  <title>CLAUMINE — Android apps, made simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CLAUMINE home"><span class="brand-mark">C</span><span>CLAUMINE</span></a>
+    <nav class="desktop-nav"><a class="active" href="#home">Discover</a><a href="#apps">Apps</a><a href="#about">About</a></nav>
+    <a class="admin-link" href="#admin"><span class="admin-dot"></span> Admin</a>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> YOUR ANDROID APP LIBRARY</div>
+        <h1>Find your next<br><span>favourite app.</span></h1>
+        <p class="hero-sub">A cleaner place to discover useful Android apps. Explore, learn more, and download in a few taps.</p>
+        <a class="primary-btn" href="#apps">Explore apps <span>↗</span></a>
+        <div class="hero-meta"><span><i class="tiny-check">✓</i> Curated collection</span><span><i class="tiny-check">✓</i> Simple downloads</span></div>
+      </div>
+      <div class="hero-art" aria-label="Decorative app marketplace illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="glass-card glass-back"><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-squares"><i></i><i></i><i></i></div></div>
+        <div class="app-tile tile-main"><div class="tile-symbol">C</div><div class="tile-title">CLAUMINE</div><div class="tile-caption">Apps made simple</div><div class="tile-bars"><i></i><i></i><i></i></div></div>
+        <div class="floating-chip chip-one">✦ Discover</div><div class="floating-chip chip-two">↗ Download</div>
+        <div class="spark spark-one">✳</div><div class="spark spark-two">✦</div>
+      </div>
+    </section>
+
+    <section class="wrap app-section" id="apps">
+      <div class="section-head">
+        <div><div class="eyebrow muted">THE COLLECTION</div><h2>Explore apps<span class="green-period">.</span></h2><p class="section-sub">Find something useful for your everyday.</p></div>
+        <div class="app-count" id="appCount">0 apps</div>
+      </div>
+      <div class="toolbar">
+        <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Search apps..." autocomplete="off"></label>
+        <div class="filters" id="categoryFilters">
+          <button class="filter active" data-category="All">All apps</button>
+          <button class="filter" data-category="Tools">Tools</button>
+          <button class="filter" data-category="Productivity">Productivity</button>
+          <button class="filter" data-category="Entertainment">Entertainment</button>
+          <button class="filter" data-category="Games">Games</button>
+          <button class="filter" data-category="Other">Other</button>
+        </div>
+      </div>
+      <div id="appGrid" class="app-grid">
+        <div class="empty-state loading-state"><div class="loader"></div><p>Loading the collection…</p></div>
+      </div>
+      <div id="emptyState" class="empty-state hidden"><div class="empty-icon">⌕</div><h3>No apps found</h3><p>Try another search or category.</p></div>
+    </section>
+
+    <section class="wrap trust-strip" id="about">
+      <div class="trust-icon">✦</div><div><h3>Simple. Useful. Straightforward.</h3><p>CLAUMINE is an independent app directory. Always review an app's details and permissions before installing.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>CLAUMINE</span></a><span>© <span id="year"></span> CLAUMINE. Use apps responsibly.</span><a href="#home">Back to top ↑</a></footer>
+
+  <div id="adminView" class="admin-view hidden">
+    <div class="admin-shell">
+      <div class="admin-top"><a class="brand" href="#"><span class="brand-mark">C</span><span>CLAUMINE</span></a><a class="back-link" href="#">← Back to website</a></div>
+      <div id="loginPanel" class="login-panel">
+        <div class="eyebrow muted">CLAUMINE CONTROL ROOM</div><h1>Admin <span>sign in.</span></h1><p>Sign in with your authorized administrator account.</p>
+        <form id="loginForm" class="admin-form">
+          <label>Email address<input id="adminEmail" type="email" required autocomplete="username" placeholder="you@example.com"></label>
+          <label>Password<input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+          <button class="primary-btn full-btn" type="submit">Sign in <span>→</span></button>
+          <div id="loginMessage" class="form-message" role="status"></div>
+        </form>
+      </div>
+      <div id="dashboardPanel" class="dashboard hidden">
+        <div class="dashboard-heading"><div><div class="eyebrow muted">CONTROL ROOM</div><h1>App <span>manager.</span></h1><p>Publish and manage your app collection.</p></div><button id="logoutBtn" class="outline-btn">Sign out</button></div>
+        <div class="dash-stats"><div class="stat-card"><span>Total apps</span><strong id="totalApps">0</strong></div><div class="stat-card"><span>Published</span><strong id="publishedApps">0</strong></div><div class="stat-card"><span>Drafts</span><strong id="draftApps">0</strong></div></div>
+        <div class="admin-columns">
+          <section class="panel upload-panel"><div class="panel-heading"><div><div class="eyebrow muted">APP DETAILS</div><h2 id="formTitle">Add a new app</h2></div><span class="panel-plus">＋</span></div>
+            <form id="appForm" class="admin-form">
+              <input id="editingId" type="hidden">
+              <label>App name<input id="appName" maxlength="70" required placeholder="Example: Notes Pro"></label>
+              <div class="form-row"><label>Category<select id="appCategory"><option>Tools</option><option>Productivity</option><option>Entertainment</option><option>Games</option><option>Other</option></select></label><label>Version<input id="appVersion" maxlength="30" placeholder="1.0.0"></label></div>
+              <label>Short description<textarea id="appDescription" rows="3" maxlength="240" required placeholder="What does this app do?"></textarea></label>
+              <label>App icon image URL <span class="optional">(optional)</span><input id="appIcon" type="url" placeholder="https://example.com/icon.png"></label>
+              <label>APK file <span class="optional">(.apk, max 50 MB)</span><input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive"></label>
+              <label class="check-label"><input id="publishApp" type="checkbox" checked><span>Publish this app immediately</span></label>
+              <button class="primary-btn full-btn" id="saveAppBtn" type="submit">Save app <span>→</span></button>
+              <button class="text-btn hidden" id="cancelEditBtn" type="button">Cancel editing</button>
+              <div id="appMessage" class="form-message" role="status"></div>
+            </form>
+          </section>
+          <section class="panel manage-panel"><div class="panel-heading"><div><div class="eyebrow muted">YOUR LIBRARY</div><h2>Manage apps</h2></div><span class="library-count" id="libraryCount">0 items</span></div><div id="adminAppList" class="admin-app-list"><p class="muted-text">Loading apps…</p></div></section>
+        </div>
+        <p class="security-note">Admin access is controlled by Supabase Auth and database policies. Never share your admin password or project secret key.</p>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
