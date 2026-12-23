@@ -8,8 +8,8 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   4) Create your admin user in Supabase Authentication, then promote its profile
      using the SQL instruction at the bottom of supabase-setup.sql.
 */
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const SUPABASE_URL = "https://dwvfdfohsaobqyvdnhxm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_gqa5rBaWaLTGQbEKtGC6tQ_dseFTGda";
 const BUCKET = "apk-files";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
